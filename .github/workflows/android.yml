@@ -35,8 +35,8 @@ jobs:
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
-      - name: Export debug APK (Android 7+, ARM32 + ARM64)
-        run: godot --headless --path . --verbose --export-debug "Android" build/android/VoxelWild.apk
+      - name: Install Android Gradle template and export debug APK
+        run: godot --headless --path . --verbose --install-android-build-template --export-debug "Android" build/android/VoxelWild.apk
 
       - name: Verify APK minimum Android version and CPU architectures
         shell: bash
