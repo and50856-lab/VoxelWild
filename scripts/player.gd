@@ -215,7 +215,7 @@ func stop_petting() -> void:
 	body_pivot.rotation.x = 0.0
 	if is_instance_valid(pet_target):
 		pet_target.set_petting(false)
-		pet_target.set_targeted(false)
+		pet_target.set_targeted(target_animal == pet_target)
 	pet_target = null
 	status_changed.emit("")
 
