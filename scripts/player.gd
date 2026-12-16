@@ -14,6 +14,7 @@ var look_input := Vector2.ZERO
 var selected_block := 0
 var inventory := [0,1,2,3,4,5,6,7]
 var target_animal: PeacefulAnimal
+var pet_target: PeacefulAnimal
 var petting := false
 var pet_time := 0.0
 var hand: MeshInstance3D
@@ -172,7 +173,8 @@ func _ray_hit() -> Dictionary:
 func start_petting() -> void:
 	if not is_instance_valid(target_animal): return
 	petting = true
-	target_animal.set_petting(true)
+	pet_target = target_animal
+	pet_target.set_petting(true)
 	hand.visible = true
 	hand.position = Vector3(0,-0.82,-2.35)
 	hand.rotation = Vector3(-0.25,0,0)
@@ -184,8 +186,9 @@ func stop_petting() -> void:
 	pet_time = 0
 	hand.visible = false
 	arm.visible = false
-	if is_instance_valid(target_animal):
-		target_animal.set_petting(false)
+	if is_instance_valid(pet_target):
+		pet_target.set_petting(false)
+	pet_target = null
 	status_changed.emit("")
 
 func select_block(index: int) -> void:
