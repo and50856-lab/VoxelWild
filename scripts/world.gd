@@ -100,6 +100,9 @@ func _build_terrain() -> void:
 			blocks[Vector3i(x, roundi(grass_pos.y), z)]["terrain_instance"] = instance_index
 			instance_index += 1
 
+func get_surface_height(x: int, z: int) -> int:
+	return int(round(sin(float(x) * 0.35) * 0.55 + cos(float(z) * 0.29) * 0.45))
+
 func _build_trees() -> void:
 	for p in [Vector3(-6,0,-5), Vector3(-2,0,6), Vector3(7,0,-5), Vector3(6,0,7), Vector3(-7,0,3)]:
 		for y in range(1, 4):
