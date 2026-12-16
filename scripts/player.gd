@@ -159,10 +159,11 @@ func interact_target() -> void:
 	var hit := _ray_hit()
 	if hit.is_empty(): return
 	var collider = hit.collider
-	if collider is StaticBody3D and collider.has_meta("door"):
+	if collider is StaticBody3D and (collider.has_meta("door") or collider.has_meta("window")):
 		var is_open: bool = collider.get_meta("open")
 		collider.set_meta("open", not is_open)
-		collider.rotation.y += PI * 0.5 if not is_open else -PI * 0.5
+		var swing := PI * 0.5 if collider.has_meta("door") else PI * 0.35
+		collider.rotation.y += swing if not is_open else -swing
 
 func _ray_hit() -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(camera.global_position,camera.global_position + -camera.global_transform.basis.z * 5.0)
