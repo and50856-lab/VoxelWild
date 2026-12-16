@@ -59,6 +59,12 @@ func _build_ui() -> void:
 	place_b.custom_minimum_size = Vector2(115,48)
 	place_b.pressed.connect(func(): if is_instance_valid(player): player.place_target())
 	add_child(place_b)
+	var use_b := Button.new()
+	use_b.text = "Открыть"
+	use_b.position = Vector2(screen_size.x-145,screen_size.y-240)
+	use_b.custom_minimum_size = Vector2(115,48)
+	use_b.pressed.connect(func(): if is_instance_valid(player): player.interact_target())
+	add_child(use_b)
 	var jump_b := Button.new()
 	jump_b.text = "Прыжок"
 	jump_b.position = Vector2(22,screen_size.y-100)
