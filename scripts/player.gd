@@ -54,6 +54,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_view(event.relative * 0.0025)
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
+		interact_target()
 	if event is InputEventMouseButton and event.pressed and not OS.has_feature("mobile"):
 		if event.button_index == MOUSE_BUTTON_LEFT: break_target()
 		if event.button_index == MOUSE_BUTTON_RIGHT: place_target()
@@ -132,6 +134,15 @@ func place_target() -> void:
 	if hit.is_empty(): return
 	var p: Vector3 = hit.position + hit.normal * 0.51
 	world.place_block(Vector3i(roundi(p.x),roundi(p.y),roundi(p.z)), inventory[selected_block])
+
+func interact_target() -> void:
+	var hit := _ray_hit()
+	if hit.is_empty(): return
+	var collider = hit.collider
+	if collider is StaticBody3D and collider.has_meta("door"):
+		var is_open: bool = collider.get_meta("open")
+		collider.set_meta("open", not is_open)
+		collider.rotation.y += PI * 0.5 if not is_open else -PI * 0.5
 
 func _ray_hit() -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(camera.global_position,camera.global_position + -camera.global_transform.basis.z * 5.0)
