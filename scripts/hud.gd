@@ -120,7 +120,17 @@ func _build_ui() -> void:
 	look_stick.value_changed.connect(_on_look_stick)
 	root.add_child(look_stick)
 
-	_make_button(root, "Прыжок", Vector2(22, h - 225), Vector2(105, 46), _jump_pressed.bind(true))
+	var jump_button := Button.new()
+	jump_button.text = "Прыжок"
+	jump_button.position = Vector2(22, h - 225)
+	jump_button.size = Vector2(105, 46)
+	jump_button.custom_minimum_size = Vector2(105, 46)
+	jump_button.add_theme_font_size_override("font_size", 15)
+	jump_button.add_theme_stylebox_override("normal", _button_style(Color(0.10, 0.14, 0.19, 0.88)))
+	jump_button.add_theme_stylebox_override("pressed", _button_style(Color(0.25, 0.42, 0.56, 0.96)))
+	jump_button.button_down.connect(func(): Input.action_press("jump"))
+	jump_button.button_up.connect(func(): Input.action_release("jump"))
+	root.add_child(jump_button)
 	var action_x := w - 218.0
 	var action_y := h - 310.0
 	_make_button(root, "Сломать", Vector2(action_x, action_y), Vector2(96, 44), _break_pressed)
@@ -152,12 +162,6 @@ func _on_move_stick(value: Vector2) -> void:
 func _on_look_stick(value: Vector2) -> void:
 	if is_instance_valid(player):
 		player.set_look_input(value)
-
-func _jump_pressed(pressed: bool) -> void:
-	if pressed:
-		Input.action_press("jump")
-	else:
-		Input.action_release("jump")
 
 func _break_pressed() -> void:
 	if is_instance_valid(player):
