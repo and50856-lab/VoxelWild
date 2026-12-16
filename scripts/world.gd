@@ -92,7 +92,9 @@ func _build_house(origin: Vector3) -> void:
 			_static_box(origin + Vector3(x,4,z), Vector3.ONE, materials[WOOD])
 	# Windows and a hinged door
 	for p in [origin + Vector3(0,2,2), origin + Vector3(4,2,2)]:
-		_static_box(p, Vector3(0.12,1,1), materials[GLASS])
+		var window_body := _static_box(p, Vector3(0.12,1,1), materials[GLASS])
+		window_body.set_meta("window", true)
+		window_body.set_meta("open", false)
 	var door := StaticBody3D.new()
 	door.position = origin + Vector3(1.55,1,0)
 	door.set_meta("door", true)
