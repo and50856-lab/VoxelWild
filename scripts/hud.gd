@@ -194,4 +194,4 @@ func _process(_delta: float) -> void:
 	info.text = "VoxelWild  •  %02d:00" % hour
 	pet_button.visible = is_instance_valid(player.target_animal) or player.petting
 	pet_button.disabled = not player.petting and not is_instance_valid(player.target_animal)
-	pet_button.text = "Стоп" if player.petting else "\"питомец\""
+	pet_button.text = "\"питомец\""
