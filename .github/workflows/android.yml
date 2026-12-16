@@ -14,28 +14,39 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: barichello/godot-ci:4.3
+    env:
+      HOME: /root
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare Godot export environment
+      - name: Verify Android export toolchain
         shell: bash
         run: |
-          mkdir -p "$HOME/.local/share/godot/export_templates"
-          mkdir -p "$HOME/.config"
-          if [ -d /root/.config/godot ]; then
-            cp -a /root/.config/godot "$HOME/.config/"
-          fi
-          if [ -d "/root/.local/share/godot/export_templates/4.3.stable" ]; then
-            cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
-          fi
+          set -euo pipefail
+          test -f /root/debug.keystore
+          test -f /root/.config/godot/editor_settings-4.3.tres
+          test -f /root/.local/share/godot/export_templates/4.3.stable/android_source.zip
+          test -d "$ANDROID_HOME/platforms/android-33"
+          test -d "$ANDROID_HOME/build-tools/33.0.2"
+          java -version
           mkdir -p build/android
 
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
-      - name: Export debug APK
+      - name: Export debug APK (Android 7+, ARM32 + ARM64)
         run: godot --headless --path . --verbose --export-debug "Android" build/android/VoxelWild.apk
+
+      - name: Verify APK minimum Android version and CPU architectures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s build/android/VoxelWild.apk
+          aapt dump badging build/android/VoxelWild.apk | tee build/android/apk-badging.txt
+          grep -F "sdkVersion:'24'" build/android/apk-badging.txt
+          unzip -Z1 build/android/VoxelWild.apk | grep -E '^lib/armeabi-v7a/.*\.so$'
+          unzip -Z1 build/android/VoxelWild.apk | grep -E '^lib/arm64-v8a/.*\.so$'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
