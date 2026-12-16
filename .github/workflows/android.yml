@@ -27,9 +27,7 @@ jobs:
           test -f /root/debug.keystore
           test -f /root/.config/godot/editor_settings-4.8.tres
           test -f /root/.local/share/godot/export_templates/4.8.stable/android_source.zip
-          set +o pipefail
-          yes | sdkmanager --licenses >/dev/null
-          set -o pipefail
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager "platforms;android-36" "build-tools;36.1.0" "platform-tools"
           test -d "$ANDROID_HOME/platforms/android-36"
           test -d "$ANDROID_HOME/build-tools/36.1.0"
