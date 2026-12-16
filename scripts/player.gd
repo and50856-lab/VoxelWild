@@ -47,7 +47,7 @@ func _make_third_hand() -> void:
 	sleeve.size = Vector3(0.19, 0.19, 0.95)
 	arm.mesh = sleeve
 	arm.material_override = skin
-	arm.position = Vector3(0, -0.72, -0.82)
+	arm.position = Vector3(0, -0.78, -0.82)
 	camera.add_child(arm)
 	arm.visible = false
 
@@ -56,7 +56,7 @@ func _make_third_hand() -> void:
 	palm.size = Vector3(0.27, 0.12, 0.30)
 	hand.mesh = palm
 	hand.material_override = skin
-	hand.position = Vector3(0, -0.57, -1.35)
+	hand.position = Vector3(0, -0.82, -1.35)
 	camera.add_child(hand)
 	hand.visible = false
 
@@ -123,6 +123,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = 6.2
 	move_and_slide()
+	camera.rotation.x = pitch + (sin(pet_time * 3.2) * 0.035 if petting else 0.0)
 	_update_target()
 
 func _update_target() -> void:
