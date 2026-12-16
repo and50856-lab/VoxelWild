@@ -8,17 +8,19 @@ func _ready() -> void:
 	player.name = "Player"
 	player.world_path = NodePath("../VoxelWorld")
 	add_child(player)
-	_spawn_animals()
+	_spawn_animals(world)
 	var hud := GameHUD.new()
 	add_child(hud)
 	hud.setup(player)
 
-func _spawn_animals() -> void:
-	var kinds = ["cow","pig","sheep","cow","sheep","pig"]
-	var points = [Vector3(2,1,0),Vector3(-4,1,2),Vector3(5,1,-5),Vector3(-6,1,-2),Vector3(1,1,7),Vector3(7,1,3)]
+func _spawn_animals(world: VoxelWorld) -> void:
+	var kinds := ["cow", "pig", "sheep", "cow", "sheep", "pig"]
+	var points := [Vector3(2, 0, 0), Vector3(-4, 0, 2), Vector3(5, 0, -5), Vector3(-6, 0, -2), Vector3(1, 0, 7), Vector3(7, 0, 3)]
 	for i in range(kinds.size()):
 		var animal := PeacefulAnimal.new()
 		animal.animal_kind = kinds[i]
-		animal.position = points[i]
+		var point: Vector3 = points[i]
+		point.y = world.get_surface_height(roundi(point.x), roundi(point.z))
+		animal.position = point
 		animal.name = kinds[i].capitalize() + str(i)
 		add_child(animal)
