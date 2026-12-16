@@ -157,7 +157,7 @@ func place_block(pos: Vector3i, block_type: int) -> void:
 	_static_box(Vector3(pos), Vector3.ONE, mat, block_type)
 
 func add_torch(pos: Vector3) -> void:
-	var body := _static_box(pos, Vector3(0.12,0.55,0.12), materials[TORCH])
+	var body := _static_box(pos, Vector3(0.12,0.55,0.12), materials[TORCH], TORCH)
 	var light := OmniLight3D.new()
 	light.position = Vector3(0,0.5,0)
 	light.light_color = Color(1.0,0.62,0.28)
