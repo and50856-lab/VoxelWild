@@ -16,6 +16,7 @@ var sun: DirectionalLight3D
 var time_of_day := 0.25
 var day_speed := 0.012
 var terrain_grass_multimesh: MultiMesh
+var terrain_dirt_multimesh: MultiMesh
 
 func _ready() -> void:
 	_make_materials()
@@ -69,6 +70,7 @@ func _build_terrain() -> void:
 	var dirt_multimesh := MultiMesh.new()
 	dirt_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	dirt_multimesh.mesh = dirt_mesh
+	terrain_dirt_multimesh = dirt_multimesh
 	dirt_multimesh.instance_count = tile_count
 	var dirt_visual := MultiMeshInstance3D.new()
 	dirt_visual.name = "TerrainDirtVisual"
@@ -97,6 +99,7 @@ func _build_terrain() -> void:
 			terrain_grass_multimesh.set_instance_transform(instance_index, Transform3D(Basis.IDENTITY, grass_pos))
 			_static_box(dirt_pos, Vector3(1, 2, 1), materials[DIRT], DIRT, false)
 			var grass_body := _static_box(grass_pos, Vector3.ONE, materials[GRASS], GRASS, false)
+			blocks[Vector3i(x, roundi(dirt_pos.y), z)]["terrain_dirt_instance"] = instance_index
 			blocks[Vector3i(x, roundi(grass_pos.y), z)]["terrain_instance"] = instance_index
 			instance_index += 1
 
@@ -184,9 +187,11 @@ func break_block(pos: Vector3i) -> void:
 	var data: Dictionary = blocks[pos]
 	if is_instance_valid(data.node):
 		data.node.queue_free()
+	var hidden := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.ZERO)
 	if data.has("terrain_instance") and terrain_grass_multimesh != null:
-		var hidden := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.ZERO)
 		terrain_grass_multimesh.set_instance_transform(data.terrain_instance, hidden)
+	if data.has("terrain_dirt_instance") and terrain_dirt_multimesh != null:
+		terrain_dirt_multimesh.set_instance_transform(data.terrain_dirt_instance, hidden)
 	blocks.erase(pos)
 
 func place_block(pos: Vector3i, block_type: int) -> void:
