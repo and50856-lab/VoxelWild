@@ -15,6 +15,7 @@ var materials: Array[StandardMaterial3D] = []
 var sun: DirectionalLight3D
 var time_of_day := 0.25
 var day_speed := 0.012
+var terrain_grass_multimesh: MultiMesh
 
 func _ready() -> void:
 	_make_materials()
@@ -44,11 +45,12 @@ func _cube_mesh(size: Vector3, material: Material) -> MeshInstance3D:
 	mi.material_override = material
 	return mi
 
-func _static_box(pos: Vector3, size: Vector3, material: Material, block_type: int = -1) -> StaticBody3D:
+func _static_box(pos: Vector3, size: Vector3, material: Material, block_type: int = -1, create_visual: bool = true) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.position = pos
-	var visual := _cube_mesh(size, material)
-	body.add_child(visual)
+	if create_visual:
+		var visual := _cube_mesh(size, material)
+		body.add_child(visual)
 	var col := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = size
@@ -60,11 +62,43 @@ func _static_box(pos: Vector3, size: Vector3, material: Material, block_type: in
 	return body
 
 func _build_terrain() -> void:
+	var tile_count := SIZE * SIZE
+	var dirt_mesh := BoxMesh.new()
+	dirt_mesh.size = Vector3(1, 2, 1)
+	dirt_mesh.material = materials[DIRT]
+	var dirt_multimesh := MultiMesh.new()
+	dirt_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	dirt_multimesh.mesh = dirt_mesh
+	dirt_multimesh.instance_count = tile_count
+	var dirt_visual := MultiMeshInstance3D.new()
+	dirt_visual.name = "TerrainDirtVisual"
+	dirt_visual.multimesh = dirt_multimesh
+	add_child(dirt_visual)
+
+	var grass_mesh := BoxMesh.new()
+	grass_mesh.size = Vector3.ONE
+	grass_mesh.material = materials[GRASS]
+	terrain_grass_multimesh = MultiMesh.new()
+	terrain_grass_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	terrain_grass_multimesh.mesh = grass_mesh
+	terrain_grass_multimesh.instance_count = tile_count
+	var grass_visual := MultiMeshInstance3D.new()
+	grass_visual.name = "TerrainGrassVisual"
+	grass_visual.multimesh = terrain_grass_multimesh
+	add_child(grass_visual)
+
+	var instance_index := 0
 	for x in range(-(SIZE >> 1), SIZE >> 1):
 		for z in range(-(SIZE >> 1), SIZE >> 1):
 			var h := int(round(sin(float(x) * 0.35) * 0.55 + cos(float(z) * 0.29) * 0.45))
-			_static_box(Vector3(x, h - 1.5, z), Vector3(1, 2, 1), materials[DIRT])
-			_static_box(Vector3(x, h - 0.5, z), Vector3(1, 1, 1), materials[GRASS], GRASS)
+			var dirt_pos := Vector3(x, h - 1.5, z)
+			var grass_pos := Vector3(x, h - 0.5, z)
+			dirt_multimesh.set_instance_transform(instance_index, Transform3D(Basis.IDENTITY, dirt_pos))
+			terrain_grass_multimesh.set_instance_transform(instance_index, Transform3D(Basis.IDENTITY, grass_pos))
+			_static_box(dirt_pos, Vector3(1, 2, 1), materials[DIRT], -1, false)
+			var grass_body := _static_box(grass_pos, Vector3.ONE, materials[GRASS], GRASS, false)
+			blocks[Vector3i(x, roundi(grass_pos.y), z)]["terrain_instance"] = instance_index
+			instance_index += 1
 
 func _build_trees() -> void:
 	for p in [Vector3(-6,0,-5), Vector3(-2,0,6), Vector3(7,0,-5), Vector3(6,0,7), Vector3(-7,0,3)]:
@@ -147,6 +181,9 @@ func break_block(pos: Vector3i) -> void:
 	var data: Dictionary = blocks[pos]
 	if is_instance_valid(data.node):
 		data.node.queue_free()
+	if data.has("terrain_instance") and terrain_grass_multimesh != null:
+		var hidden := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.ZERO)
+		terrain_grass_multimesh.set_instance_transform(data.terrain_instance, hidden)
 	blocks.erase(pos)
 
 func place_block(pos: Vector3i, block_type: int) -> void:
