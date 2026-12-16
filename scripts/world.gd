@@ -95,7 +95,7 @@ func _build_terrain() -> void:
 			var grass_pos := Vector3(x, h - 0.5, z)
 			dirt_multimesh.set_instance_transform(instance_index, Transform3D(Basis.IDENTITY, dirt_pos))
 			terrain_grass_multimesh.set_instance_transform(instance_index, Transform3D(Basis.IDENTITY, grass_pos))
-			_static_box(dirt_pos, Vector3(1, 2, 1), materials[DIRT], -1, false)
+			_static_box(dirt_pos, Vector3(1, 2, 1), materials[DIRT], DIRT, false)
 			var grass_body := _static_box(grass_pos, Vector3.ONE, materials[GRASS], GRASS, false)
 			blocks[Vector3i(x, roundi(grass_pos.y), z)]["terrain_instance"] = instance_index
 			instance_index += 1
