@@ -17,6 +17,8 @@ var target_animal: PeacefulAnimal
 var petting := false
 var pet_time := 0.0
 var hand: MeshInstance3D
+var arm: MeshInstance3D
+var body_pivot: Node3D
 var body_bob := 0.0
 
 func _ready() -> void:
@@ -48,6 +50,26 @@ func _make_third_hand() -> void:
 	hand.position = Vector3(0,-0.42,-0.62)
 	camera.add_child(hand)
 	hand.visible = false
+	arm = MeshInstance3D.new()
+	var sleeve := BoxMesh.new()
+	sleeve.size = Vector3(0.17,0.16,1.75)
+	arm.mesh = sleeve
+	arm.material_override = skin
+	arm.position = Vector3(0,-0.48,-1.05)
+	camera.add_child(arm)
+	arm.visible = false
+	body_pivot = Node3D.new()
+	body_pivot.position = Vector3(0,0.85,0.18)
+	add_child(body_pivot)
+	var torso := MeshInstance3D.new()
+	var torso_mesh := BoxMesh.new()
+	torso_mesh.size = Vector3(0.62,0.8,0.32)
+	torso.mesh = torso_mesh
+	var shirt := StandardMaterial3D.new()
+	shirt.albedo_color = Color(0.24,0.32,0.48)
+	torso.material_override = shirt
+	torso.position = Vector3(0,-0.38,0.16)
+	body_pivot.add_child(torso)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -59,9 +81,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and not OS.has_feature("mobile"):
 		if event.button_index == MOUSE_BUTTON_LEFT: break_target()
 		if event.button_index == MOUSE_BUTTON_RIGHT: place_target()
-	if event is InputEventScreenDrag:
-		if event.position.x > get_viewport().size.x * 0.35:
-			rotate_view(event.relative * 0.004)
 
 func rotate_view(delta: Vector2) -> void:
 	yaw -= delta.x
@@ -88,11 +107,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 		pet_time += delta
 		body_bob = sin(pet_time * 5.0) * 0.035
-		position.z += 0.0
+		body_pivot.rotation.x = body_bob
 	else:
 		velocity.x = direction.x * 5.0
 		velocity.z = direction.z * 5.0
 		body_bob = 0.0
+		body_pivot.rotation.x = 0.0
 	if not is_on_floor():
 		velocity.y -= 20.0 * delta
 	else:
@@ -100,7 +120,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = 6.2
 	move_and_slide()
-	camera.position.y = 1.58 + body_bob
+	camera.position.y = 1.58
 	_update_target()
 
 func _update_target() -> void:
@@ -153,14 +173,16 @@ func start_petting() -> void:
 	petting = true
 	target_animal.set_petting(true)
 	hand.visible = true
-	hand.position = Vector3(0,-0.36,-0.85)
+	hand.position = Vector3(0,-0.47,-1.95)
 	hand.rotation = Vector3(-0.25,0,0)
+	arm.visible = true
 	status_changed.emit("Гладим животное")
 
 func stop_petting() -> void:
 	petting = false
 	pet_time = 0
 	hand.visible = false
+	arm.visible = false
 	if is_instance_valid(target_animal):
 		target_animal.set_petting(false)
 	status_changed.emit("")
