@@ -1,6 +1,6 @@
 # VoxelWild
 
-A first-person voxel survival sandbox prototype built with Godot 4.3. The project uses the Compatibility renderer for broad mobile support.
+A first-person voxel survival sandbox prototype built with Godot 4.8 Stable. The project uses the Compatibility renderer for broad mobile support.
 
 ## Android build
 
@@ -21,7 +21,7 @@ The Android export uses the Gradle template so the minimum Android API level is 
 - Mobile UI buttons for petting, jumping, breaking and placing; left-side virtual movement and right-side look drag.
 
 ## Run
-1. Install Godot 4.3 or newer.
+1. Install Godot 4.8 Stable or newer.
 2. Import this folder using **Import** in the Godot Project Manager.
 3. Open `project.godot` and press F6/F5.
 
