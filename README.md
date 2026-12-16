@@ -1,6 +1,15 @@
 # VoxelWild
 
-A first-person voxel survival sandbox prototype built with Godot 4. The project uses the Compatibility renderer for broad mobile support.
+A first-person voxel survival sandbox prototype built with Godot 4.3. The project uses the Compatibility renderer for broad mobile support.
+
+## Android build
+
+GitHub Actions exports a debug APK for:
+- Android 7.0 and newer (minimum API level 24).
+- 32-bit ARM devices (armeabi-v7a).
+- 64-bit ARM devices (arm64-v8a).
+
+The Android export uses the Gradle template so the minimum Android API level is explicitly set to 24. The CI workflow checks the APK manifest and confirms that both ARM native-library folders are present before uploading the artifact.
 
 ## Current prototype
 - Procedurally assembled block terrain, trees, two small houses, windows and water.
@@ -20,4 +29,4 @@ Desktop: WASD, mouse, Space, left click to break, right click to place. Press Es
 Mobile: left-side touch-drag moves, right-side touch-drag looks; use the on-screen buttons.
 
 ## Known prototype limitations
-This is a first playable foundation, not a finished commercial game. It uses placeholder block geometry and simple animal AI. Crafting, persistent save/load, sound, detailed animal animation, proper chunk meshing and device-by-device performance validation are not implemented yet. The door meshes are present but hinged door interaction still needs a dedicated interaction pass.
+This is a first playable foundation, not a finished commercial game. It uses placeholder block geometry and simple animal AI. Crafting, persistent save/load, sound, detailed animal animation, proper chunk meshing and device-by-device performance validation are not implemented yet. Door interaction and window interaction still need a dedicated pass.
