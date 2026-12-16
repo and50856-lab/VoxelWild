@@ -52,10 +52,10 @@ func _make_third_hand() -> void:
 	hand.visible = false
 	arm = MeshInstance3D.new()
 	var sleeve := BoxMesh.new()
-	sleeve.size = Vector3(0.17,0.16,1.75)
+	sleeve.size = Vector3(0.17,0.16,2.1)
 	arm.mesh = sleeve
 	arm.material_override = skin
-	arm.position = Vector3(0,-0.48,-1.05)
+	arm.position = Vector3(0,-0.78,-1.3)
 	camera.add_child(arm)
 	arm.visible = false
 	body_pivot = Node3D.new()
@@ -173,7 +173,7 @@ func start_petting() -> void:
 	petting = true
 	target_animal.set_petting(true)
 	hand.visible = true
-	hand.position = Vector3(0,-0.47,-1.95)
+	hand.position = Vector3(0,-0.82,-2.35)
 	hand.rotation = Vector3(-0.25,0,0)
 	arm.visible = true
 	status_changed.emit("Гладим животное")
