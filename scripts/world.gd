@@ -60,8 +60,8 @@ func _static_box(pos: Vector3, size: Vector3, material: Material, block_type: in
 	return body
 
 func _build_terrain() -> void:
-	for x in range(-SIZE / 2, SIZE / 2):
-		for z in range(-SIZE / 2, SIZE / 2):
+	for x in range(-(SIZE >> 1), SIZE >> 1):
+		for z in range(-(SIZE >> 1), SIZE >> 1):
 			var h := int(round(sin(float(x) * 0.35) * 0.55 + cos(float(z) * 0.29) * 0.45))
 			_static_box(Vector3(x, h - 1.5, z), Vector3(1, 2, 1), materials[DIRT])
 			_static_box(Vector3(x, h - 0.5, z), Vector3(1, 1, 1), materials[GRASS], GRASS)
@@ -93,16 +93,18 @@ func _build_house(origin: Vector3) -> void:
 	# Windows and a hinged door
 	for p in [origin + Vector3(0,2,2), origin + Vector3(4,2,2)]:
 		_static_box(p, Vector3(0.12,1,1), materials[GLASS])
-	var door := Node3D.new()
-	door.position = origin + Vector3(2,1,0)
+	var door := StaticBody3D.new()
+	door.position = origin + Vector3(1.55,1,0)
 	door.set_meta("door", true)
+	door.set_meta("open", false)
 	var panel := _cube_mesh(Vector3(0.86,1.9,0.12), materials[WOOD])
-	panel.position = Vector3(0,0,0)
+	panel.position = Vector3(0.43,0,0)
 	door.add_child(panel)
 	var dc := CollisionShape3D.new()
 	var ds := BoxShape3D.new()
 	ds.size = Vector3(0.86,1.9,0.12)
 	dc.shape = ds
+	dc.position = Vector3(0.43,0,0)
 	door.add_child(dc)
 	add_child(door)
 
@@ -147,6 +149,9 @@ func break_block(pos: Vector3i) -> void:
 
 func place_block(pos: Vector3i, block_type: int) -> void:
 	if blocks.has(pos):
+		return
+	if block_type == TORCH:
+		add_torch(Vector3(pos))
 		return
 	var mat: Material = materials[block_type]
 	_static_box(Vector3(pos), Vector3.ONE, mat, block_type)
