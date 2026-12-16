@@ -7,8 +7,9 @@ A first-person voxel survival sandbox prototype built with Godot 4.8 Stable. The
 GitHub Actions exports a debug APK for:
 - Android 7.0 and newer (minimum API level 24).
 - 32-bit ARM devices (armeabi-v7a).
+- 64-bit ARM devices (arm64-v8a).
 
-The Android export uses the Gradle template so the minimum Android API level is explicitly set to 24. The CI workflow checks the APK manifest and confirms that the 32-bit ARM native-library folder is present before uploading the artifact.
+The Android export uses the Gradle template so the minimum Android API level is explicitly set to 24. The CI workflow checks the APK manifest and confirms that both 32-bit and 64-bit ARM native-library folders are present before uploading the artifact.
 
 ## Current prototype
 - Procedurally assembled block terrain, trees, two small houses, windows and water.
