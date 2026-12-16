@@ -13,12 +13,12 @@ The Android export uses the Gradle template so the minimum Android API level is 
 
 ## Current prototype
 - Procedurally assembled block terrain, trees, two small houses, windows and water.
-- First-person movement, mouse look on desktop and touch-drag look on mobile.
-- Break/place block interactions and an eight-slot hotbar.
+- First-person movement and mobile-first touch controls with separate left movement and right look joysticks.
+- Dedicated touch buttons for jump, mining, block placement, door/window interaction and petting; an eight-slot block hotbar.
 - Day/night lighting cycle and torch blocks with warm OmniLight3D illumination.
 - Peaceful cows, pigs and sheep with simple wandering; aiming at an animal makes it pause.
-- A dedicated centered third hand appears during petting. The pet action is labelled exactly `"питомец"`; the player camera gently rocks while the hand stays visually fixed.
-- Mobile UI buttons for petting, jumping, breaking and placing; left-side virtual movement and right-side look drag.
+- A dedicated centered third arm and palm appear during petting. The palm stays visually fixed while the player's body rocks gently; the pet action is labelled exactly `"питомец"`.
+- Animals stop when aimed at and remain still while being petted; animals spawn at the actual generated ground height.
 
 ## Run
 1. Install Godot 4.8 Stable or newer.
@@ -29,4 +29,4 @@ Desktop: WASD, mouse, Space, left click to break, right click to place. Press Es
 Mobile: left-side touch-drag moves, right-side touch-drag looks; use the on-screen buttons.
 
 ## Known prototype limitations
-This is a first playable foundation, not a finished commercial game. It uses placeholder block geometry and simple animal AI. Crafting, persistent save/load, sound, detailed animal animation, proper chunk meshing and device-by-device performance validation are not implemented yet. Door interaction and window interaction still need a dedicated pass.
+This is a first playable foundation, not a finished commercial game. It uses placeholder block geometry and simple animal AI. Crafting, persistent save/load, sound, detailed animal animation, proper chunk meshing and device-by-device performance validation are not implemented yet.
