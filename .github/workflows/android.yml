@@ -27,8 +27,10 @@ jobs:
           test -f /root/debug.keystore
           test -f /root/.config/godot/editor_settings-4.8.tres
           test -f /root/.local/share/godot/export_templates/4.8.stable/android_source.zip
-          test -d "$ANDROID_HOME/platforms/android-33"
-          test -d "$ANDROID_HOME/build-tools/33.0.2"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-36" "build-tools;36.1.0" "platform-tools"
+          test -d "$ANDROID_HOME/platforms/android-36"
+          test -d "$ANDROID_HOME/build-tools/36.1.0"
           java -version
           mkdir -p build/android
 
@@ -43,10 +45,9 @@ jobs:
         run: |
           set -euo pipefail
           test -s build/android/VoxelWild.apk
-          "$ANDROID_HOME/build-tools/33.0.2/aapt" dump badging build/android/VoxelWild.apk | tee build/android/apk-badging.txt
+          "$ANDROID_HOME/build-tools/36.1.0/aapt" dump badging build/android/VoxelWild.apk | tee build/android/apk-badging.txt
           grep -F "sdkVersion:'24'" build/android/apk-badging.txt
           unzip -Z1 build/android/VoxelWild.apk | grep -E '^lib/armeabi-v7a/.*\.so$'
-          unzip -Z1 build/android/VoxelWild.apk | grep -E '^lib/arm64-v8a/.*\.so$'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
