@@ -13,7 +13,7 @@ jobs:
     name: Build Android APK
     runs-on: ubuntu-24.04
     container:
-      image: barichello/godot-ci:4.3
+      image: barichello/godot-ci:4.8
     env:
       HOME: /root
     steps:
@@ -25,8 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           test -f /root/debug.keystore
-          test -f /root/.config/godot/editor_settings-4.3.tres
-          test -f /root/.local/share/godot/export_templates/4.3.stable/android_source.zip
+          test -f /root/.config/godot/editor_settings-4.8.tres
+          test -f /root/.local/share/godot/export_templates/4.8.stable/android_source.zip
           test -d "$ANDROID_HOME/platforms/android-33"
           test -d "$ANDROID_HOME/build-tools/33.0.2"
           java -version
