@@ -189,7 +189,7 @@ func interact_target() -> void:
 func start_petting() -> void:
 	if petting or not is_instance_valid(target_animal):
 		return
-	if global_position.distance_to(target_animal.global_position) > 2.35:
+	if global_position.distance_to(target_animal.global_position) > 1.9:
 		status_changed.emit("Подойди ближе к животному")
 		return
 	var hit := _ray_hit(3.0)
@@ -214,6 +214,7 @@ func stop_petting() -> void:
 	body_pivot.rotation.x = 0.0
 	if is_instance_valid(pet_target):
 		pet_target.set_petting(false)
+		pet_target.set_targeted(false)
 	pet_target = null
 	status_changed.emit("")
 
